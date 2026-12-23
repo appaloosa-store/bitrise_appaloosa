@@ -21,6 +21,7 @@ function getJSONValue {
 THIS_SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 APPALOOSA_SERVER="https://www.appaloosa-store.com/api/v1"
+APPALOOSA_SERVER_V2="https://www.appaloosa-store.com/api/v2"
 
 # Error
 if [ -z "$user_email" ] && [ -z "$appaloosa_api_key" ]; then
@@ -55,7 +56,7 @@ if [[ -z "$appaloosa_api_key" ]] && [[ -n "$user_email" ]];then
 fi
 
 # upload on S3
-source $THIS_SCRIPT_DIR/upload_to_s3.sh
+source "$THIS_SCRIPT_DIR/upload_to_s3.sh"
 # get ipa_path
 S3_IPA_PATH=`curl -H "Content-Type: application/json" -X GET --data '{"store_id":"'"$store_id"'", "key":"'"$path"'"}' $APPALOOSA_SERVER/$store_id/upload_services/url_for_download?api_key=$appaloosa_api_key`
 echo $S3_IPA_PATH > path_url

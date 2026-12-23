@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-require 'json'
 class FilenameExtractor
   class << self
     SUPPORTED_EXTENSIONS = %w(.ipa .apk .aab)
@@ -7,7 +6,7 @@ class FilenameExtractor
     def process!
       binary_path = ARGV.first
       raise '[ERROR] $bitrise_ipa_path is empty' if binary_path.empty?
-      puts JSON.dump(filename_from_path(binary_path))
+      puts filename_from_path(binary_path)
     end
 
     def filename_from_path(path)
