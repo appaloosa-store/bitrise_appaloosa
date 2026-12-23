@@ -7,7 +7,7 @@ app:
   - BITRISE_APP_TITLE: "appaloosa"
   - BITRISE_DEV_BRANCH: "master"
   - BITRISE_STEP_ID: appaloosa
-  - BITRISE_STEP_VERSION: "1.5.0"
+  - BITRISE_STEP_VERSION: "1.6.0"
   - BITRISE_STEP_GIT_CLONE_URL: https://github.com/appaloosa-store/bitrise_appaloosa.git
   - MY_STEPLIB_REPO_FORK_GIT_URL: https://github.com/appaloosa-store/bitrise-steplib.git
 
