@@ -20,8 +20,7 @@ function getJSONValue {
 # Environment settings
 THIS_SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-APPALOOSA_SERVER="https://www.appaloosa-store.com/api/v1"
-APPALOOSA_SERVER_V2="https://www.appaloosa-store.com/api/v2"
+APPALOOSA_SERVER="https://www.appaloosa-store.com/api/v2"
 
 # Error
 if [ -z "$user_email" ] && [ -z "$appaloosa_api_key" ]; then
@@ -72,7 +71,8 @@ if [[ -n $ERR ]];then
 fi
 
 # upload on Appaloosa
-UPLOAD=`curl -H "Content-Type: application/json" -X POST --data '{ "application": { "binary_path": "'"$S3_IPA_PATH"'", "description": '"$(ruby $THIS_SCRIPT_DIR/json_dumper.rb "$description")"', "group_ids": "'"$group_ids"'", "screenshot1": "'"$screenshot1"'", "screenshot2": "'"$screenshot2"'", "screenshot3": "'"$screenshot3"'", "screenshot4": "'"$screenshot4"'", "screenshot5": "'"$screenshot5"'", "changelog": '"$(ruby $THIS_SCRIPT_DIR/json_dumper.rb "$changelog")"'}, "provider": "bitrise"}' $APPALOOSA_SERVER/$store_id/applications/upload?api_key=$appaloosa_api_key`
+group_ids_json="$(ruby -rjson -e 'puts JSON.dump(ARGV.first.delete(" ").split(","))' "$group_ids")"
+UPLOAD=`curl -H "Content-Type: application/json" -X POST --data '{ "mobile_application_update": { "binary_path": "'"$S3_IPA_PATH"'", "description": '"$(ruby $THIS_SCRIPT_DIR/json_dumper.rb "$description")"', "group_ids": '"$group_ids_json"', "screenshot1": "'"$screenshot1"'", "screenshot2": "'"$screenshot2"'", "screenshot3": "'"$screenshot3"'", "screenshot4": "'"$screenshot4"'", "screenshot5": "'"$screenshot5"'", "changelog": '"$(ruby $THIS_SCRIPT_DIR/json_dumper.rb "$changelog")"'}, "provider": "bitrise"}' $APPALOOSA_SERVER/$store_id/mobile_application_updates/upload?api_key=$appaloosa_api_key`
 
 echo $UPLOAD
 echo $UPLOAD > upload
