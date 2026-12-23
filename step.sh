@@ -5,7 +5,6 @@ echo "description :  ${description}"
 echo "group ids   :  ${group_ids}"
 echo "api key     :  ${appaloosa_api_key}"
 echo "store id    :  ${store_id}"
-echo "user email  :  ${user_email}"
 echo "screenshot1 :  ${screenshot1}"
 echo "screenshot2 :  ${screenshot2}"
 echo "screenshot3 :  ${screenshot3}"
@@ -23,35 +22,13 @@ THIS_SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 APPALOOSA_SERVER="https://www.appaloosa-store.com/api/v2"
 
 # Error
-if [ -z "$user_email" ] && [ -z "$appaloosa_api_key" ]; then
-  echo "ERROR: An email address or your API key is required"
+if [ -z "$appaloosa_api_key" ]; then
+  echo "ERROR: Your API key is required"
   exit 1
 fi
-# email and API are both provided
-if [ -n "$user_email" ] && [ -n "$appaloosa_api_key" ]; then
-  echo "WARNING: You provided an email and an API key, we will consider your API key"
-# API key is given without store id
-fi
-if [ -z "$store_id" ] && [ -n "$appaloosa_api_key" ]; then
+if [ -z "$store_id" ]; then
   echo "ERROR: store id is required"
   exit 1
-fi
-
-# With e-mail address
-if [[ -z "$appaloosa_api_key" ]] && [[ -n "$user_email" ]];then
-  RESP=`curl -H "Content-Type: application/json" -X POST $APPALOOSA_SERVER/upload_services/create_an_account?email=$user_email`
-
-  #email unique?
-  echo $RESP > response_account
-
-  ERR=`getJSONValue response_account errors`
-  if [[ -n $ERR ]];then
-    echo $ERR
-    exit 1
-  fi
-  
-  appaloosa_api_key=`getJSONValue response_account api_key`
-  store_id=`getJSONValue response_account store_id`
 fi
 
 # upload on S3
