@@ -2,7 +2,7 @@
 
 binary_file_name="$(ruby "$THIS_SCRIPT_DIR/file_name_extractor.rb" "$bitrise_ipa_path")" || exit 1
 
-presign_response="$(curl -G "$APPALOOSA_SERVER_V2/upload_services/presign_form" \
+presign_response="$(curl -G "$APPALOOSA_SERVER/upload_services/presign_form" \
     --data-urlencode "store_id=$store_id" \
     --data-urlencode "api_key=$appaloosa_api_key" \
     --data-urlencode "group_ids=$group_ids" \

@@ -7,7 +7,7 @@ description: |
     For iOS: an Xcode Archive Step should run before this Step!
     For Android: an APK or AAB should have been generated before this step
 
-  This step requires an Appaloosa-Store account or an email address to create your account
+  This step requires an Appaloosa-Store account
 website: https://www.appaloosa-store.com
 source_code_url: https://github.com/appaloosa-store/bitrise_appaloosa
 support_url: https://github.com/appaloosa-store/bitrise_appaloosa/issues
@@ -34,35 +34,21 @@ inputs:
     is_required: true
     is_expand: true
     is_dont_change_value: false
-- user_email:
-  opts:
-    title: User Email Address
-    description: |-
-      ***Only if you haven't created an account on Appaloosa yet.***
-
-      You'll receive an email with your credentials to access your private store.
-    summary: "If you don't have an account we'll automatically create one for you. At the end of the step you'll receive an email with your credentials to access your store,
-      and install your application. For all future runs of this step, remove your email address and setup this step as a registered user."
-    is_required: false
-    is_expand: true
-    is_dont_change_value: false
 - appaloosa_api_key:
   opts:
     title: User API Key
-    description: "***Only if you are already registered on Appaloosa***"
+    description: "The API key of your Appaloosa user"
     summary: "This is your unique Appaloosa API Key that can be found in your user's profile on Appaloosa"
-    is_required: false
+    is_required: true
     is_expand: true
     is_dont_change_value: false
 - store_id: 
   opts:
     title: Store ID
     description: |-
-      ***Only if you are already registered on Appaloosa***
-
       This is the store id of the store you want your application uploaded to.
     summary: 'You can find this value in your store settings'
-    is_required: false
+    is_required: true
     is_expand: true
     is_dont_change_value: false
 - screenshot1: 
@@ -125,8 +111,6 @@ inputs:
   opts:
     title: Group IDs
     description: |-
-      ***Only for registered users. ***
-
       Groups ids of the groups you want your application published to. If you do not specify at least one group id, you will have to change the visibility directly on Appaloosa website.
     summary: 'You can target specific groups on Appaloosa and publish your application only to the users of these groups.'
     is_required: false
