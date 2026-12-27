@@ -17,6 +17,11 @@ host_os_tags:
 project_type_tags:
 - ios
 - android
+- cordova
+- ionic
+- react-native
+- flutter
+- kotlin-multiplatform
 type_tags:
 - deploy
 - appaloosa
